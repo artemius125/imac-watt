@@ -1,0 +1,8 @@
+# Адрес и учётка конкретного мака — вне git.
+machines.conf
+# Мусор
+*.log
+.DS_Store
+__pycache__/
+# Собранный бинарник обёртки: делается на маке при установке (mac/install.sh)
+mac/Watt.app/Contents/MacOS/Watt

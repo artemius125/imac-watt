@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>            <string>Watt</string>
+	<key>CFBundleDisplayName</key>     <string>Watt</string>
+	<key>CFBundleIdentifier</key>      <string>ru.artem.watt</string>
+	<key>CFBundleVersion</key>         <string>1</string>
+	<key>CFBundleShortVersionString</key> <string>1.0</string>
+	<key>CFBundlePackageType</key>     <string>APPL</string>
+	<key>CFBundleSignature</key>       <string>WATT</string>
+	<key>CFBundleExecutable</key>      <string>Watt</string>
+	<key>CFBundleIconFile</key>        <string>Watt</string>
+	<key>CFBundleDevelopmentRegion</key> <string>ru</string>
+	<key>LSMinimumSystemVersion</key>  <string>10.6</string>
+	<!-- Только строка меню: без иконки в Dock и без собственного меню. -->
+	<key>LSUIElement</key>             <true/>
+	<key>NSHumanReadableCopyright</key> <string>Artem, 2026. Энергопотребление iMac в строке меню.</string>
+</dict>
+</plist>

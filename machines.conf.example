@@ -1,0 +1,7 @@
+# Скопировать как machines.conf и заполнить. machines.conf в .gitignore.
+#   cp machines.conf.example machines.conf
+# Как с Linux попасть на мак для установки (scripts/deploy-mac.sh):
+MAC_USER=artem                 # пользователь iMac
+MAC_ADMIN_HOST=10.60.0.2       # адрес мака
+MAC_SSH_PORT=2222              # sshd, к которому подходит современный ssh (MacPorts OpenSSH); штатный 5.2 — только пароль
+MAC_SSH_KEY=~/.ssh/id_ed25519  # ключ, который лежит в ~/.ssh/authorized_keys на маке
