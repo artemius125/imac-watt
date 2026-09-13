@@ -118,13 +118,14 @@ def draw_watt(size):
 
 
 def draw_menubar(kind):
-    """Молния 18x18 для строки меню: 'on' чёрная, 'alt' белая (на синей подсветке)."""
+    """Молния для строки меню: холст 11x18 (узкий, чтобы цифры стояли вплотную), 'on' чёрная,
+    'alt' белая (на синей подсветке)."""
     S = 8
-    N = 18 * S
-    img = Image.new('RGBA', (N, N), (0, 0, 0, 0))
+    W, H = 11, 18
+    img = Image.new('RGBA', (W * S, H * S), (0, 0, 0, 0))
     col = (0, 0, 0, 255) if kind == 'on' else (255, 255, 255, 255)
-    ImageDraw.Draw(img).polygon([(x * S, y * S) for x, y in bolt_pts(9, 9, 9.5, 15)], fill=col)
-    return img.resize((18, 18), Image.LANCZOS)
+    ImageDraw.Draw(img).polygon([(x * S, y * S) for x, y in bolt_pts(5.5, 9, 9.5, 15)], fill=col)
+    return img.resize((W, H), Image.LANCZOS)
 
 
 def main():

@@ -166,6 +166,9 @@ class WattApp:
         self.timer = cocoa.timer(float(self.cfg.get('interval', 2)), self.target, 'tick:')
         if os.environ.get('WATT_DEBUG_MENU'):
             self._debug_t0 = time.monotonic()
+        if os.environ.get('WATT_DEBUG_QUIT'):     # выйти через N секунд тем же путём, что «Завершить»
+            import threading
+            threading.Timer(float(os.environ['WATT_DEBUG_QUIT']), lambda: cocoa.call_on_main(self.target, 'quit:')).start()
         if os.environ.get('WATT_OPEN_SETTINGS'):
             import threading
             threading.Timer(1.5, lambda: cocoa.call_on_main(self.target, 'openConfig:')).start()
@@ -273,7 +276,7 @@ class WattApp:
             if mode in (1, 2) and price > 0:
                 parts.append(num(w / 1000.0 * price, 2) + ' ' + cur + '/ч')
             title = ' · '.join(parts) or (num(w, 0) + ' Вт')
-        cocoa.set_status_title(self.status_item, cocoa.attributed(' ' + title, font=self.title_font, baseline=0.5))
+        cocoa.set_status_title(self.status_item, cocoa.attributed(title, font=self.title_font, baseline=0.5))
         # меню
         if w is None:
             cocoa.set_title(self.i_now, 'Датчики мощности SMC недоступны' if self.smc is None else 'Нет датчика мощности на этом маке')
@@ -444,6 +447,7 @@ class WattApp:
 
     def quit(self):
         self.energy.save()
+        cocoa.remove_status_item(self.status_item)
         cocoa.terminate(self.app)
 
 
@@ -457,6 +461,14 @@ def setup_logging():
 
 def main():
     setup_logging()
+    import signal
+
+    def on_term(signum, frame):
+        log.info('сигнал %s — сохраняю и выхожу', signum)
+        controller.energy.save()
+        cocoa.remove_status_item(controller.status_item)
+        os._exit(0)
+    signal.signal(signal.SIGTERM, on_term)
     log.info('%s %s запускается, python %s', APP, VERSION, sys.version.split()[0])
     pool = cocoa.alloc_init('NSAutoreleasePool')   # noqa: F841
     app = cocoa.application()

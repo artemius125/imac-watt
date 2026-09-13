@@ -254,6 +254,12 @@ def status_item(image, alt_image, menu):
     return item
 
 
+def remove_status_item(item):
+    """Снять элемент из строки меню. Обязательно перед выходом: иначе SystemUIServer на 10.6 может
+    оставить на его месте пустой промежуток (а иногда и старую картинку) до перерисовки строки."""
+    send(send(cls('NSStatusBar'), 'systemStatusBar'), 'removeStatusItem:', item, argtypes=[c_void_p])
+
+
 def set_status_image(item, image):
     send(item, 'setImage:', image, argtypes=[c_void_p])
 
